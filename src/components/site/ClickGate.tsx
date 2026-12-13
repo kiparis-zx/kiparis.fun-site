@@ -1,40 +1,32 @@
 import { useEffect, useState } from "react";
-
-export function ClickGate({ onEnter }: { onEnter: () => void }) {
-  const [leaving, setLeaving] = useState(false);
-
-  const enter = () => {
-    if (leaving) return;
-    setLeaving(true);
-    setTimeout(onEnter, 420);
-  };
-
+export function ClickGate() {
+  const [open, setOpen] = useState(true);
   useEffect(() => {
-    const onKey = () => enter();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
-  return (
-    <div
-      onClick={enter}
-      className={`fixed inset-0 z-50 grid-bg flex cursor-pointer select-none flex-col items-center justify-center bg-background transition-all duration-400 ${
-        leaving ? "pointer-events-none scale-105 opacity-0 blur-sm" : "opacity-100"
-      }`}
+    if (
+      location.hash ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setOpen(false);
+      return;
+    }
+    const close = () => setOpen(false);
+    const timer = setTimeout(close, 1550);
+    window.addEventListener("keydown", close);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", close);
+    };
+  }, []);
+  return open ? (
+    <button
+      onClick={() => setOpen(false)}
+      className="boot fixed inset-0 z-50 grid w-full place-content-center bg-background text-left text-xs text-accent"
     >
-      <div className="pointer-events-none absolute inset-6 border border-border/40" />
-      <p className="mb-4 text-xs tracking-[0.35em] text-muted-foreground uppercase">
-        // kiparis
-      </p>
-      <h1 className="glow-text animate-flicker text-6xl font-bold tracking-tight sm:text-8xl">
-        <span className="glitch" data-text="click">
-          <span className="glitch-core">click</span>
-        </span>
-        <span className="animate-blink ml-1 inline-block h-[0.9em] w-[0.06em] translate-y-[0.08em] bg-foreground align-middle" />
-      </h1>
-      <p className="mt-8 text-[11px] tracking-[0.3em] text-muted-foreground uppercase">
-        press anywhere
-      </p>
-    </div>
-  );
+      <span className="mb-4 text-xl text-foreground">kiparis.fun / boot</span>
+      <span>[ OK ] init shell</span>
+      <span>[ OK ] mount portfolio</span>
+      <span className="meter my-5 h-1 w-64 bg-accent" />
+      <span className="text-muted-foreground">skip ↵ / пропустить</span>
+    </button>
+  ) : null;
 }

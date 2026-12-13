@@ -13,14 +13,14 @@ const base = process.env["BASE_PATH"] || "/";
 
 export default defineConfig(
   isPages
-    ? ({
+    ? {
         nitro: false,
         vite: { base },
         tanstackStart: {
           server: { entry: "server" },
-          spa: { enabled: true, prerender: { outputPath: "/index.html", crawlLinks: false } },
+          prerender: { enabled: true, crawlLinks: false },
         },
-      } as any)
+      }
     : {
         tanstackStart: {
           // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

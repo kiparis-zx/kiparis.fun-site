@@ -36,13 +36,22 @@ const HELP_RU = [
   "  exit        — закрыть консоль (esc)",
 ].join("\n");
 
-export function Terminal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function Terminal({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
   const [lines, setLines] = useState<Line[]>([
     { kind: "out", text: "kiparis shell v1.0 — type 'help' to begin." },
   ]);
   const { lang, t } = useI18n();
   const ru = lang === "ru";
   const [value, setValue] = useState("");
+  const history = useRef<string[]>([]);
+  const cursor = useRef(0);
+  const draft = useRef("");
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -73,10 +82,14 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
       case "projects":
         push("navigating to /projects ...");
         onClose();
-        document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+        document
+          .getElementById("projects")
+          ?.scrollIntoView({ behavior: "smooth" });
         return;
       case "contact":
-        return push("telegram: @ciskwn\ndiscord: .kiparis_\ngithub: kiparis-zx, Corrupted-Code");
+        return push(
+          "telegram: @ciskwn\ndiscord: .kiparis_\ngithub: kiparis-zx, Corrupted-Code",
+        );
       case "socials": {
         const key = (args[0] ?? "").toLowerCase();
         if (LINKS[key]) {
@@ -90,9 +103,13 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
         const l = (args[0] ?? "").toLowerCase();
         if (l === "en" || l === "ru") {
           setLang(l);
-          return push(l === "ru" ? "язык переключён: русский" : "language set: english");
+          return push(
+            l === "ru" ? "язык переключён: русский" : "language set: english",
+          );
         }
-        return push(ru ? "использование: language en | ru" : "usage: language en | ru");
+        return push(
+          ru ? "использование: language en | ru" : "usage: language en | ru",
+        );
       }
       case "date":
         return push(new Date().toString());
@@ -101,7 +118,11 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
       case "exit":
         return onClose();
       default:
-        return push(ru ? `команда не найдена: ${cmd}. попробуй 'help'.` : `command not found: ${cmd}. try 'help'.`);
+        return push(
+          ru
+            ? `команда не найдена: ${cmd}. попробуй 'help'.`
+            : `command not found: ${cmd}. try 'help'.`,
+        );
     }
   };
 
@@ -117,7 +138,7 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-border px-4 py-2 text-xs text-muted-foreground">
-          <span>kiparis@web — /bin/sh</span>
+          <span>kiparis@web — /bin/sh · Tab ↑ ↓</span>
           <button onClick={onClose} className="hover:text-foreground">
             esc
           </button>
@@ -138,6 +159,9 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            if (value.trim())
+              history.current = [...history.current, value].slice(-100);
+            cursor.current = history.current.length;
             run(value);
             setValue("");
           }}
@@ -148,7 +172,45 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
             ref={inputRef}
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            onKeyDown={(e) => e.key === "Escape" && onClose()}
+            aria-label={t.placeholder}
+            onKeyDown={(e) => {
+              if (e.key === "Tab" && value && !e.shiftKey) {
+                const match = [
+                  "help",
+                  "whoami",
+                  "projects",
+                  "contact",
+                  "socials",
+                  ...Object.keys(LINKS).map((key) => "socials " + key),
+                  "language",
+                  "language ru",
+                  "language en",
+                  "clear",
+                  "exit",
+                  "date",
+                ].find((cmd) => cmd.startsWith(value) && cmd !== value);
+                if (match) {
+                  e.preventDefault();
+                  setValue(match);
+                }
+              }
+              if (
+                ["ArrowUp", "ArrowDown"].includes(e.key) &&
+                history.current.length
+              ) {
+                e.preventDefault();
+                const end = history.current.length;
+                if (cursor.current === end) draft.current = value;
+                cursor.current = Math.max(
+                  0,
+                  Math.min(
+                    end,
+                    cursor.current + (e.key === "ArrowUp" ? -1 : 1),
+                  ),
+                );
+                setValue(history.current[cursor.current] ?? draft.current);
+              }
+            }}
             className="w-full bg-transparent outline-none"
             placeholder={t.placeholder}
             autoComplete="off"

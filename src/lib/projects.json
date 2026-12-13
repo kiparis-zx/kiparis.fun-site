@@ -1,0 +1,72 @@
+[
+  {
+    "owner": "kiparis-zx",
+    "stars": 0,
+    "forks": 0,
+    "url": "https://github.com/kiparis-zx/kiparis.fun-site",
+    "updatedAt": "2026-09-25T09:47:41Z",
+    "id": 1387178248,
+    "name": "kiparis.fun-site",
+    "language": "TypeScript",
+    "description": "remake of my web-site",
+    "topics": [],
+    "homepage": null,
+    "archived": false
+  },
+  {
+    "owner": "kiparis-zx",
+    "stars": 0,
+    "forks": 0,
+    "url": "https://github.com/kiparis-zx/rust",
+    "updatedAt": "2026-07-27T11:45:58Z",
+    "id": 1305684235,
+    "name": "rust",
+    "language": null,
+    "description": null,
+    "topics": [],
+    "homepage": null,
+    "archived": false
+  },
+  {
+    "owner": "Corrupted-Code",
+    "stars": 3,
+    "forks": 0,
+    "url": "https://github.com/Corrupted-Code/Fishing_Bot_N2E",
+    "updatedAt": "2026-06-06T13:22:09Z",
+    "id": 1227920523,
+    "name": "Fishing_Bot_N2E",
+    "language": null,
+    "description": "Устал тратить время на монотонную рыбалку? Наш бот возьмёт это на себя — забрасывает удочку, отслеживает поклёвку и проходит мини-игру полностью в автоматическом режиме.",
+    "topics": [],
+    "homepage": "",
+    "archived": false
+  },
+  {
+    "owner": "Corrupted-Code",
+    "stars": 0,
+    "forks": 0,
+    "url": "https://github.com/Corrupted-Code/Commit",
+    "updatedAt": "2025-07-28T06:33:49Z",
+    "id": 1025461029,
+    "name": "Commit",
+    "language": "Python",
+    "description": null,
+    "topics": [],
+    "homepage": "https://commit.prvkey.ru/invite",
+    "archived": false
+  },
+  {
+    "owner": "Corrupted-Code",
+    "stars": 0,
+    "forks": 0,
+    "url": "https://github.com/Corrupted-Code/osu-cbmsd",
+    "updatedAt": "2024-12-10T07:31:47Z",
+    "id": 897320080,
+    "name": "osu-cbmsd",
+    "language": "Python",
+    "description": "Random thing that allowes you download beatmaps fast.",
+    "topics": [],
+    "homepage": "",
+    "archived": true
+  }
+]
