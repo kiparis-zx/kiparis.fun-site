@@ -80,20 +80,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     head: () => ({
       meta: [
         { charSet: "utf-8" },
-        { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: "kiparis — developer, bots & automation" },
+        {
+          name: "viewport",
+          content: "width=device-width, initial-scale=1, viewport-fit=cover",
+        },
+        { title: "kiparis — сайты, боты и автоматизация" },
         {
           name: "description",
-          content: "Personal site of kiparis — projects, bots and contacts.",
+          content:
+            "Портфолио kiparis. Создаю сайты, ботов и инструменты, которые берут рутину на себя.",
         },
         { name: "author", content: "kiparis" },
         {
           property: "og:title",
-          content: "kiparis — developer, bots & automation",
+          content: "kiparis — сайты, боты и автоматизация",
         },
         {
           property: "og:description",
-          content: "Projects, bots and contacts by kiparis.",
+          content: "Разработка сайтов, ботов и инструментов для автоматизации.",
         },
         { property: "og:url", content: "https://kiparis.fun/" },
         { property: "og:image", content: "https://kiparis.fun/social.png" },
@@ -127,16 +131,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           rel: "stylesheet",
           href: appCss,
         },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap",
-        },
         { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       ],
     }),
@@ -150,7 +144,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <head>
         <HeadContent />
       </head>
